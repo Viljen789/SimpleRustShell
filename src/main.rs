@@ -16,14 +16,15 @@ fn main() {
         if trimmed == "exit" {
             break;
         }
-        let list: Vec<String> = input.split_whitespace().map(|s| s.to_string()).collect();
-        if list[0] == "echo" {
-            for echoword in &list[1..] {
+        let args: Vec<&str> = input.split_whitespace().collect();
+
+        if args[0] == "echo" {
+            for echoword in &args[1..] {
                 print!("{} ", echoword)
             }
             println!()
-        } else if list[0] == "type" && list.len() == 2 {
-            let next_type: &str = &list[1];
+        } else if args[0] == "type" && args.len() == 2 {
+            let next_type: &str = &args[1];
             if available_types.contains(&next_type) {
                 println!("{} is a shell builtin", next_type);
                 continue;
