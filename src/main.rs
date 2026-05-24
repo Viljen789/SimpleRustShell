@@ -1,5 +1,8 @@
+use std::env;
+use std::env::join_paths;
 #[allow(unused_imports)]
 use std::io::{self, Write};
+use std::path::MAIN_SEPARATOR;
 
 fn main() {
     let available_types = ["type", "echo", "exit"];
@@ -20,6 +23,19 @@ fn main() {
             println!()
         } else if list[0] == "type" && list.len() == 2 {
             let next_type: &str = &list[1];
+            let mut found: bool = false;
+            if let Some(path_env) = env::var_os("PATH") {
+                for directory in env::split_paths(&path_env) {
+                    let fullpath = directory.join(next_type);
+                    if (fullpath.is_file()) {
+                        found = true;
+                        println!("{} is {}", next_type, fullpath.to_str().unwrap());
+                    }
+                }
+            }
+            if (found) {
+                continue;
+            }
             if available_types.contains(&next_type) {
                 println!("{} is a shell builtin", next_type)
             } else {
