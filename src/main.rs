@@ -25,7 +25,7 @@ fn main() {
         } else if list[0] == "type" && list.len() == 2 {
             let next_type: &str = &list[1];
             if available_types.contains(&next_type) {
-                println!("{} is a shell builtin", next_type)
+                println!("{} is a shell builtin", next_type);
                 continue;
             }
             let mut found: bool = false;
