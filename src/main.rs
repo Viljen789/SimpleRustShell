@@ -13,7 +13,6 @@ fn main() {
             break;
         }
         let mut list: Vec<String> = input.split_whitespace().map(|s| s.to_string()).collect();
-        println!("First word is:{}, {}", list[0], list[0] == "echo");
         if list[0] == "echo" {
             for echoword in &list[1..2] {
                 print!("{} ", echoword)
