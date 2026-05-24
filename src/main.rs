@@ -3,7 +3,7 @@ use std::env::join_paths;
 #[allow(unused_imports)]
 use std::io::{self, Write};
 use std::os::unix::fs::PermissionsExt;
-;
+
 
 fn main() {
     let available_types = ["type", "echo", "exit"];
