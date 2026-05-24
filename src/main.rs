@@ -2,7 +2,8 @@ use std::env;
 use std::env::join_paths;
 #[allow(unused_imports)]
 use std::io::{self, Write};
-use std::path::MAIN_SEPARATOR;
+use std::os::unix::fs::PermissionsExt;
+;
 
 fn main() {
     let available_types = ["type", "echo", "exit"];
@@ -27,7 +28,7 @@ fn main() {
             if let Some(path_env) = env::var_os("PATH") {
                 for directory in env::split_paths(&path_env) {
                     let fullpath = directory.join(next_type);
-                    if (fullpath.is_file()) {
+                    if (fullpath.is_file() && (fullpath.metadata().unwrap().permissions().mode() & 0o111)!=0) {
                         found = true;
                         println!("{} is {}", next_type, fullpath.to_str().unwrap());
                         break;
