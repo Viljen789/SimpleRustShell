@@ -12,6 +12,15 @@ fn main() {
         if trimmed == "exit"{
             break;
         }
-        println!("{}: command not found", trimmed);
+        let mut list = input.split_whitespace();
+        if list.next().unwrap() == "echo" {
+            for echoword in list {
+                print!("{} ", echoword)
+            }
+            println!()
+        }
+        else{
+            println!("{}: command not found", trimmed);
+        }
     }
 }
