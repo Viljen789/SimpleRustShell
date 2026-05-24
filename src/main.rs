@@ -15,7 +15,7 @@ fn main() {
         if trimmed == "exit" {
             break;
         }
-        let mut list: Vec<String> = input.split_whitespace().map(|s| s.to_string()).collect();
+        let list: Vec<String> = input.split_whitespace().map(|s| s.to_string()).collect();
         if list[0] == "echo" {
             for echoword in &list[1..] {
                 print!("{} ", echoword)
@@ -30,10 +30,11 @@ fn main() {
                     if (fullpath.is_file()) {
                         found = true;
                         println!("{} is {}", next_type, fullpath.to_str().unwrap());
+                        continue;
                     }
                 }
             }
-            if (found) {
+            if found {
                 continue;
             }
             if available_types.contains(&next_type) {
