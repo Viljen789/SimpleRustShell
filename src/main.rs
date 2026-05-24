@@ -24,6 +24,10 @@ fn main() {
             println!()
         } else if list[0] == "type" && list.len() == 2 {
             let next_type: &str = &list[1];
+            if available_types.contains(&next_type) {
+                println!("{} is a shell builtin", next_type)
+                continue;
+            }
             let mut found: bool = false;
             if let Some(path_env) = env::var_os("PATH") {
                 for directory in env::split_paths(&path_env) {
@@ -38,9 +42,7 @@ fn main() {
             if found {
                 continue;
             }
-            if available_types.contains(&next_type) {
-                println!("{} is a shell builtin", next_type)
-            } else {
+             else {
                 println!("{}: not found", next_type)
             }
         } else {
