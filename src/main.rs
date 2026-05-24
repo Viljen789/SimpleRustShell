@@ -30,7 +30,7 @@ fn main() {
                     if (fullpath.is_file()) {
                         found = true;
                         println!("{} is {}", next_type, fullpath.to_str().unwrap());
-                        continue;
+                        break;
                     }
                 }
             }
