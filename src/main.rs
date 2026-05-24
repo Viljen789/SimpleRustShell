@@ -48,7 +48,7 @@ fn main() {
                     }
                     if let Some(directory) =  find_in_path(remaining_args[0]) {
                         if is_executable(&directory) {
-                            println!("{} is {}", args[0], directory.to_str().unwrap());
+                            println!("{} is {}", &remaining_args[0], directory.to_str().unwrap());
                         } else {
                             println!("{}: command not found", &remaining_args[0]);
                         }
