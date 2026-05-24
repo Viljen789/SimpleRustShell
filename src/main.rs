@@ -1,9 +1,23 @@
 use std::env;
-use std::env::join_paths;
 #[allow(unused_imports)]
 use std::io::{self, Write};
 use std::os::unix::fs::PermissionsExt;
 
+pub fn is_executable(path: &std::path::Path) -> bool {
+    path.is_file()
+    && path
+    .metadata()
+    .map(|meta| (meta.permissions().mode() & 0o111) != 0)
+    .unwrap_or(false)
+}
+fn find_in_path(cmd: &str) -> Option<std::path::PathBuf> {
+    let Some(path_env) = env::var_os("PATH") else {
+        return None;
+    };
+    env::split_paths(&path_env)
+        .map(|dir| dir.join(cmd))
+        .find(|full_path| is_executable(full_path))
+}
 
 fn main() {
     let available_types = ["type", "echo", "exit"];
@@ -12,42 +26,41 @@ fn main() {
         io::stdout().flush().unwrap();
         let mut input = String::new();
         io::stdin().read_line(&mut input).expect("Failed to read");
-        let trimmed = input.trim();
-        if trimmed == "exit" {
-            break;
-        }
         let args: Vec<&str> = input.split_whitespace().collect();
 
-        if args[0] == "echo" {
-            for echoword in &args[1..] {
-                print!("{} ", echoword)
-            }
-            println!()
-        } else if args[0] == "type" && args.len() == 2 {
-            let next_type: &str = &args[1];
-            if available_types.contains(&next_type) {
-                println!("{} is a shell builtin", next_type);
-                continue;
-            }
-            let mut found: bool = false;
-            if let Some(path_env) = env::var_os("PATH") {
-                for directory in env::split_paths(&path_env) {
-                    let fullpath = directory.join(next_type);
-                    if (fullpath.is_file() && (fullpath.metadata().unwrap().permissions().mode() & 0o111)!=0) {
-                        found = true;
-                        println!("{} is {}", next_type, fullpath.to_str().unwrap());
-                        break;
+        match args.as_slice() {
+            [] => continue,
+            [command, remaining_args @ ..] => match *command {
+                "echo" => {
+                    for echoword in &args[1..] {
+                        print!("{} ", echoword)
+                    }
+                    println!();
+                }
+                "type" => {
+                    if remaining_args.len() == 0 {
+                        println!("You have to provide an arugment");
+                        continue;
+                    }
+                    if remaining_args.len() == 1 && available_types.contains(&remaining_args[0]) {
+                        println!("{} is a shell builtin", remaining_args[0]);
+                        continue;
+                    }
+                    if let Some(directory) =  find_in_path(remaining_args[0]) {
+                        if is_executable(&directory) {
+                            println!("{} is {}", args[0], directory.to_str().unwrap());
+                        } else {
+                            println!("{}: command not found", &remaining_args[0]);
+                        }
                     }
                 }
-            }
-            if found {
-                continue;
-            }
-             else {
-                println!("{}: not found", next_type)
-            }
-        } else {
-            println!("{}: command not found", trimmed);
+                "exit" => {
+                    break;
+                }
+                _ => {
+                    println!("{}: command not found", command);
+                }
+            },
         }
     }
 }
