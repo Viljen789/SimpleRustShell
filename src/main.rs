@@ -20,7 +20,6 @@ fn main() {
             println!()
         } else if list[0] == "type" && list.len() == 2 {
             let next_type: &str = &list[1];
-            println!("Current next_type: {}", next_type);
             if available_types.contains(&next_type) {
                 println!("{} is a shell builtin", next_type)
             } else {
