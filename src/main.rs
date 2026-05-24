@@ -57,7 +57,7 @@ fn main() {
                     break;
                 }
                 _ => {
-                    if let Some(executeable) = find_in_path(command){
+                    if find_in_path(command).unwrap().is_file(){
                         Command::new(command).args(remaining_args).status().expect("Failed to execute process");
                     }
                     else{
