@@ -14,7 +14,7 @@ fn main() {
         }
         let mut list: Vec<String> = input.split_whitespace().map(|s| s.to_string()).collect();
         if list[0] == "echo" {
-            for echoword in &list[1..2] {
+            for echoword in &list[1..] {
                 print!("{} ", echoword)
             }
             println!()
