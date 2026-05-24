@@ -5,10 +5,10 @@ use std::os::unix::fs::PermissionsExt;
 
 pub fn is_executable(path: &std::path::Path) -> bool {
     path.is_file()
-    && path
-    .metadata()
-    .map(|meta| (meta.permissions().mode() & 0o111) != 0)
-    .unwrap_or(false)
+        && path
+            .metadata()
+            .map(|meta| (meta.permissions().mode() & 0o111) != 0)
+            .unwrap_or(false)
 }
 fn find_in_path(cmd: &str) -> Option<std::path::PathBuf> {
     let Some(path_env) = env::var_os("PATH") else {
@@ -46,12 +46,14 @@ fn main() {
                         println!("{} is a shell builtin", remaining_args[0]);
                         continue;
                     }
-                    if let Some(directory) =  find_in_path(remaining_args[0]) {
+                    if let Some(directory) = find_in_path(remaining_args[0]) {
                         if is_executable(&directory) {
                             println!("{} is {}", &remaining_args[0], directory.to_str().unwrap());
                         } else {
                             println!("{}: command not found", &remaining_args[0]);
                         }
+                    } else {
+                        println!("{}: command not found", &remaining_args[0]);
                     }
                 }
                 "exit" => {
