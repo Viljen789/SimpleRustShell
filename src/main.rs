@@ -57,7 +57,7 @@ fn main() {
                     break;
                 }
                 _ => {
-                    if !find_in_path(command).is_none(){
+                    if find_in_path(command).is_some(){
                         Command::new(command).args(remaining_args).status().expect("Failed to execute process");
                     }
                     else{

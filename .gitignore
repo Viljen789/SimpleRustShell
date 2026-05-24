@@ -9,9 +9,6 @@ target/
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb
 
-.idea/
 .codecrafters/
-.codecrafters.yml
-.your_program.sh
-/codecrafters.yml
-/your_program.sh
+codecrafters.yml
+your_program.sh

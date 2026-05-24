@@ -1,1 +1,1 @@
-Learning Rust while trying to create a simple shell, even more features coming soon (Hopefully)
+Learning Rust while building a small shell, with cooler features coming soon (hopefully)
