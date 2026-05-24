@@ -38,7 +38,7 @@ fn main() {
                     println!();
                 }
                 "type" => {
-                    if remaining_args.len() == 0 {
+                    if remaining_args.is_empty() {
                         println!("You have to provide an arugment");
                         continue;
                     }
@@ -47,13 +47,9 @@ fn main() {
                         continue;
                     }
                     if let Some(directory) = find_in_path(remaining_args[0]) {
-                        if is_executable(&directory) {
                             println!("{} is {}", &remaining_args[0], directory.to_str().unwrap());
-                        } else {
-                            println!("{}: command not found", &remaining_args[0]);
-                        }
                     } else {
-                        println!("{}: command not found", &remaining_args[0]);
+                        println!("{}: not found", &remaining_args[0]);
                     }
                 }
                 "exit" => {
