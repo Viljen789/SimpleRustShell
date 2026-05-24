@@ -58,8 +58,7 @@ fn main() {
                 }
                 _ => {
                     if let Some(executeable) = find_in_path(command){
-                        let status = Command::new(command).args(remaining_args).status().expect("Failed to execute process");
-                        println!("{}", status);
+                        Command::new(command).args(remaining_args).status().expect("Failed to execute process");
                     }
                     else{
                         println!("{}: command not found", command);
