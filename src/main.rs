@@ -2,6 +2,7 @@ use std::env;
 #[allow(unused_imports)]
 use std::io::{self, Write};
 use std::os::unix::fs::PermissionsExt;
+use std::process::Command;
 
 pub fn is_executable(path: &std::path::Path) -> bool {
     path.is_file()
@@ -56,7 +57,13 @@ fn main() {
                     break;
                 }
                 _ => {
-                    println!("{}: command not found", command);
+                    if let Some(executeable) = find_in_path(command){
+                        let status = Command::new(executeable).args(remaining_args).status().expect("Failed to execute process");
+                        println!("{}", status);
+                    }
+                    else{
+                        println!("{}: command not found", command);
+                    }
                 }
             },
         }
